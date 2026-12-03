@@ -1,0 +1,113 @@
+:root {
+  color-scheme: dark;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: #07111f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, #173454 0, #0a1728 45%, #050b14 100%);
+}
+
+.game-shell {
+  width: min(960px, 100vw);
+}
+
+.hud {
+  height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 12px;
+  color: #dff7ff;
+  border: 2px solid #7ce7ff;
+  border-bottom: 0;
+  background: #10243b;
+  background: linear-gradient(90deg, rgba(13, 30, 51, 0.96), rgba(18, 51, 78, 0.96));
+  box-shadow: 0 0 18px rgba(124, 231, 255, 0.12);
+  letter-spacing: 0.08em;
+  font-size: clamp(11px, 2vw, 16px);
+  font-weight: 700;
+}
+
+.hud-center,
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud-center {
+  text-align: center;
+  flex-direction: column;
+  gap: 0;
+  line-height: 1.05;
+}
+
+.hud-right {
+  justify-content: flex-end;
+}
+
+.hud #status {
+  color: #ffe66d;
+}
+
+.hud #combo {
+  color: #7ce7ff;
+  font-size: 10px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 2px solid #7ce7ff;
+  background: #65b9dc;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.48), 0 0 18px rgba(124, 231, 255, 0.18);
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.controls button {
+  min-height: 52px;
+  border: 2px solid #7ce7ff;
+  border-radius: 8px;
+  color: #eaffff;
+  background: #173958;
+  font: inherit;
+  font-weight: 700;
+  user-select: none;
+  touch-action: none;
+}
+
+.controls button:active,
+.controls button.active {
+  transform: translateY(2px);
+  background: #286d8c;
+}
+
+@media (min-width: 700px) {
+  .controls {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
